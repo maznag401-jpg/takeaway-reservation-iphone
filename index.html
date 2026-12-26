@@ -5,34 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jet Courier Assistant</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f3f4f6;
-  padding: 20px;
-}
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 16px;
-  margin-top: 30px;
-}
-button {
-  width: 100%;
-  padding: 15px;
-  background: #ff8000;
-  color: white;
-  border: 0;
-  border-radius: 9px;
-  font-size: 17px;
-}
+body{font-family:Arial;background:#f3f4f6;padding:20px;margin:0}
+.card{background:white;padding:20px;border-radius:15px;margin:18px 0}
+h2{color:#222}
+button{width:100%;padding:16px;margin:8px 0;border:0;border-radius:10px;font-size:16px;background:#ff8000;color:white}
+.secondary{background:#333}
+#status{padding:12px;background:#fff3e0;border-radius:8px}
 </style>
 </head>
 <body>
 <h2>Jet Courier Assistant</h2>
+
 <div class="card">
-<h3>Assistant prêt</h3>
-<p>Bienvenue !</p>
-<p>Cette page est une maquette. La connexion à Jet Courier et la réservation automatique ne sont pas encore intégrées.</p>
+<h3>Tableau de bord</h3>
+<p id="status">Assistant prêt.</p>
+
+<button onclick="openJet()">Ouvrir Jet Courier</button>
+<button class="secondary" onclick="checkSlots()">Vérifier les créneaux</button>
+
+<p id="last">Aucun contrôle effectué.</p>
 </div>
+
+<script>
+function openJet(){
+window.open("https://www.takeaway.com/", "_blank");
+}
+
+function checkSlots(){
+document.getElementById("status").innerText =
+"Contrôle manuel : ouvre Jet Courier pour consulter les créneaux.";
+document.getElementById("last").innerText =
+"Dernière vérification : " + new Date().toLocaleString("fr-BE");
+}
+</script>
 </body>
 </html>
