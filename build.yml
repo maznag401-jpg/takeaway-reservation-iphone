@@ -1,0 +1,25 @@
+
+name: Deploy Takeaway App
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify application
+        run: |
+          test -f index.html
+          echo "Takeaway app files found"
+
+      - name: Prepare website
+        uses: actions/upload-artifact@v4
+        with:
+          name: takeaway-iphone
+          path: index.html
