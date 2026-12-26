@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takeaway Créneaux</title>
+<style>
+body{font-family:Arial;background:#f4f4f4;padding:20px;text-align:center}
+.card{background:white;padding:22px;border-radius:15px;margin-top:20px}
+button{background:#ff8000;color:white;border:0;padding:15px;border-radius:10px;font-size:17px}
+input{padding:12px;width:90%;margin:10px 0}
+</style>
+</head>
+<body>
+<h2>Takeaway Créneaux</h2>
+<div class="card">
+<h3>Surveillance des créneaux</h3>
+<p>Ajoute ici le lien de ta page de réservation.</p>
+<input id="url" type="url" placeholder="Lien de réservation Takeaway">
+<button onclick="save()">Enregistrer</button>
+<p id="status">En attente de configuration</p>
+</div>
+<script>
+function save(){
+const url=document.getElementById('url').value;
+if(!url.startsWith('https://')){
+alert('Entre un lien HTTPS valide');
+return;
+}
+localStorage.setItem('takeaway_url',url);
+document.getElementById('status').textContent='Lien enregistré sur cet appareil.';
+}
+</script>
+</body>
+</html>
